@@ -37,11 +37,6 @@ next-env.d.ts
 public/sitemap*.xml
 public/robots.txt
 
-# large video files — serve from CDN instead
-public/videos/*.mp4
-public/videos/*.mov
-public/videos/*.webm
-
 # macOS metadata
 ._*
 .DS_Store
