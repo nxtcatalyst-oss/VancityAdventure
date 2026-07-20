@@ -21,9 +21,9 @@ export default function OverlandingSection() {
           }}
         />
         {/* Placeholder gradient when image is missing */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[#1a1208] via-[#0d1a0d] to-[#0A0A0A] -z-0" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(139,105,20,0.2),transparent_70%)] -z-0" />
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent to-brand-dark lg:block hidden -z-0" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#1a1208] via-[#0d1a0d] to-[#0A0A0A] -z-10" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(139,105,20,0.2),transparent_70%)] -z-10" />
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent to-brand-dark lg:block hidden -z-10" />
       </div>
 
       {/* Right: dark background with text */}

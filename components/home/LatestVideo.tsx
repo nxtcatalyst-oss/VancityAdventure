@@ -9,28 +9,28 @@ import type { YouTubeVideo } from '@/types'
 export default function LatestVideo() {
   const [video, setVideo] = useState<YouTubeVideo | null>(null)
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(false)
 
   useEffect(() => {
-    fetch('/api/youtube')
-      .then((r) => r.json())
+    const controller = new AbortController()
+
+    fetch('/api/youtube', { signal: controller.signal })
+      .then((r) => {
+        if (!r.ok) throw new Error('YouTube request failed')
+        return r.json()
+      })
       .then((data) => {
         if (data.video) setVideo(data.video)
       })
-      .catch(() => {})
+      .catch((requestError) => {
+        if (requestError instanceof Error && requestError.name !== 'AbortError') setError(true)
+      })
       .finally(() => setLoading(false))
+
+    return () => controller.abort()
   }, [])
 
-  // Fallback when API isn't configured yet
-  const fallback: YouTubeVideo = {
-    id: 'dQw4w9WgXcQ',
-    title: 'Latest Vancity Adventure',
-    description: 'Watch our latest overlanding adventure. Add your YouTube API key to .env.local to load the real latest video automatically.',
-    thumbnail: '',
-    duration: '',
-    publishedAt: '',
-  }
-
-  const v = video || (loading ? null : fallback)
+  const v = video
 
   return (
     <section className="section-pad bg-brand-dark">
@@ -48,12 +48,24 @@ export default function LatestVideo() {
                   className="absolute inset-0 w-full h-full"
                   loading="lazy"
                 />
-              ) : (
+              ) : loading ? (
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div className="w-16 h-16 rounded-full bg-brand-orange/20 animate-pulse flex items-center justify-center">
                     <Play size={28} className="text-brand-orange ml-1" />
                   </div>
                 </div>
+              ) : (
+                <a
+                  href="https://www.youtube.com/@VancityAdventure/videos"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="absolute inset-0 flex flex-col items-center justify-center gap-4 text-brand-cream hover:text-brand-orange transition-colors"
+                >
+                  <span className="w-16 h-16 rounded-full bg-brand-orange flex items-center justify-center">
+                    <Play size={28} className="text-brand-cream ml-1" />
+                  </span>
+                  <span className="font-body text-sm uppercase tracking-widest">Visit the YouTube Channel</span>
+                </a>
               )}
             </div>
           </FadeUp>
@@ -78,12 +90,23 @@ export default function LatestVideo() {
                     </div>
                   )}
                 </>
-              ) : (
+              ) : loading ? (
                 <div className="space-y-3">
                   <div className="h-8 bg-brand-charcoal rounded animate-pulse w-3/4" />
                   <div className="h-4 bg-brand-charcoal rounded animate-pulse" />
                   <div className="h-4 bg-brand-charcoal rounded animate-pulse w-5/6" />
                 </div>
+              ) : (
+                <>
+                  <h2 className="font-display text-heading text-brand-cream uppercase">
+                    The Next Adventure Is One Click Away
+                  </h2>
+                  <p className="font-body text-base text-brand-cream/70 leading-relaxed">
+                    {error
+                      ? 'The latest video could not be loaded here right now. Visit the channel to keep watching.'
+                      : 'Explore every Vancity Adventure film on YouTube.'}
+                  </p>
+                </>
               )}
 
               <div className="flex flex-col sm:flex-row gap-4 pt-2">

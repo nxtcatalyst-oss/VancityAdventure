@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 const sponsors = [
   { name: 'Black Rhino', category: 'Wheels', image: '/images/sponsors/black-rhino.png' },
   { name: 'Adrenaline Bumpers', category: 'Armor', image: '/images/sponsors/adrenaline-bumpers.png' },
-  { name: 'Auxbeam', category: 'Lighting', image: '/images/sponsors/auxbeam.png' },
+  { name: 'Auxbeam', category: 'Lighting', image: '' },
   { name: 'WeBoost', category: 'Connectivity', image: '/images/sponsors/weboost.png' },
   { name: 'RAM', category: 'Vehicle', image: '/images/sponsors/ram.png' },
   { name: 'Adams Off Road', category: 'Recovery', image: '/images/sponsors/adams-off-road.png' },
@@ -51,16 +51,19 @@ export default function SponsorsPage() {
               <FadeUp key={sponsor.name} delay={(i % 7) * 0.06}>
                 <div className="group flex flex-col items-center gap-3 bg-brand-dark rounded-xl p-6 hover:border-brand-orange border border-brand-ash transition-all duration-300">
                   <div className="relative w-full h-12">
-                    <SafeImage
-                      src={sponsor.image}
-                      alt={sponsor.name}
-                      fill
-                      className="object-contain grayscale group-hover:grayscale-0 transition-all duration-300"
-                      sizes="160px"
-                    />
-                    <div className="absolute inset-0 flex items-center justify-center -z-0">
-                      <span className="font-display text-sm text-brand-smoke/40 text-center">{sponsor.name}</span>
-                    </div>
+                    {sponsor.image ? (
+                      <SafeImage
+                        src={sponsor.image}
+                        alt={sponsor.name}
+                        fill
+                        className="object-contain grayscale group-hover:grayscale-0 transition-all duration-300"
+                        sizes="160px"
+                      />
+                    ) : (
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <span className="font-display text-sm text-brand-smoke text-center">{sponsor.name}</span>
+                      </div>
+                    )}
                   </div>
                   <div className="text-center">
                     <p className="font-body text-xs text-brand-cream/70 font-medium">{sponsor.name}</p>

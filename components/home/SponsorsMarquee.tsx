@@ -8,7 +8,7 @@ import type { SponsorLogo } from '@/types'
 const sponsors: SponsorLogo[] = [
   { name: 'Black Rhino', image: '/images/sponsors/black-rhino.png' },
   { name: 'Adrenaline Bumpers', image: '/images/sponsors/adrenaline-bumpers.png' },
-  { name: 'Auxbeam', image: '/images/sponsors/auxbeam.png' },
+  { name: 'Auxbeam', image: '' },
   { name: 'WeBoost', image: '/images/sponsors/weboost.png' },
   { name: 'RAM', image: '/images/sponsors/ram.png' },
   { name: 'Adams Off Road', image: '/images/sponsors/adams-off-road.png' },
@@ -57,23 +57,24 @@ export default function SponsorsMarquee() {
 function SponsorItem({ sponsor }: { sponsor: SponsorLogo }) {
   const content = (
     <div className="relative w-28 h-12 flex-shrink-0 group">
-      <Image
-        src={sponsor.image}
-        alt={sponsor.name}
-        fill
-        className="object-contain grayscale group-hover:grayscale-0 transition-all duration-300"
-        sizes="112px"
-        onError={(e) => {
-          // Show text fallback if logo is missing
-          const parent = (e.target as HTMLImageElement).parentElement
-          if (parent) {
-            ;(e.target as HTMLImageElement).style.display = 'none'
-            const span = parent.querySelector('.sponsor-fallback') as HTMLElement
-            if (span) span.style.display = 'flex'
-          }
-        }}
-      />
-      <div className="sponsor-fallback hidden absolute inset-0 items-center justify-center">
+      {sponsor.image && (
+        <Image
+          src={sponsor.image}
+          alt={sponsor.name}
+          fill
+          className="object-contain grayscale group-hover:grayscale-0 transition-all duration-300"
+          sizes="112px"
+          onError={(e) => {
+            const parent = (e.target as HTMLImageElement).parentElement
+            if (parent) {
+              ;(e.target as HTMLImageElement).style.display = 'none'
+              const span = parent.querySelector('.sponsor-fallback') as HTMLElement
+              if (span) span.style.display = 'flex'
+            }
+          }}
+        />
+      )}
+      <div className={`sponsor-fallback absolute inset-0 items-center justify-center ${sponsor.image ? 'hidden' : 'flex'}`}>
         <span className="font-display text-sm text-brand-dark tracking-wider text-center leading-tight">
           {sponsor.name}
         </span>

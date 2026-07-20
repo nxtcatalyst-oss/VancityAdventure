@@ -40,3 +40,8 @@ public/robots.txt
 # macOS metadata
 ._*
 .DS_Store
+
+# local audit and migration intermediates
+/.tmp/
+/*.html
+/public/images/_legacy-current-site/
