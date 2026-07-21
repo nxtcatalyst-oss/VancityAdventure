@@ -48,6 +48,9 @@ export default function AboutPage() {
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <FadeUp>
               <div className="relative aspect-[3/4] rounded-2xl overflow-hidden bg-brand-ash">
+                <div className="absolute inset-0 flex items-center justify-center bg-brand-ash">
+                  <span className="font-display text-[120px] text-brand-ash/30">D</span>
+                </div>
                 <SafeImage
                   src="/images/crew/daryl-portrait.jpg"
                   alt="Daryl — builder, creator, overlander"
@@ -55,9 +58,6 @@ export default function AboutPage() {
                   className="object-cover object-top"
                   sizes="(max-width: 1024px) 100vw, 50vw"
                 />
-                <div className="absolute inset-0 flex items-center justify-center -z-0 bg-brand-ash">
-                  <span className="font-display text-[120px] text-brand-ash/30">D</span>
-                </div>
               </div>
             </FadeUp>
             <FadeUp delay={0.15}>
@@ -96,6 +96,9 @@ export default function AboutPage() {
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <FadeUp delay={0.15} className="lg:order-2">
               <div className="relative aspect-[3/4] rounded-2xl overflow-hidden bg-brand-ash">
+                <div className="absolute inset-0 flex items-center justify-center bg-brand-ash">
+                  <span className="font-display text-[120px] text-brand-ash/30">C</span>
+                </div>
                 <SafeImage
                   src="/images/crew/cayden-portrait.jpg"
                   alt="Cayden — adventurer, filmmaker, black belt"
@@ -103,9 +106,6 @@ export default function AboutPage() {
                   className="object-cover object-top"
                   sizes="(max-width: 1024px) 100vw, 50vw"
                 />
-                <div className="absolute inset-0 flex items-center justify-center -z-0 bg-brand-ash">
-                  <span className="font-display text-[120px] text-brand-ash/30">C</span>
-                </div>
               </div>
             </FadeUp>
             <FadeUp className="lg:order-1">
@@ -142,16 +142,16 @@ export default function AboutPage() {
         <div className="max-w-2xl mx-auto px-6 text-center">
           <FadeUp>
             <div className="relative w-48 h-48 rounded-full overflow-hidden bg-brand-ash mx-auto mb-8 border-2 border-dashed border-brand-orange/40">
+              <div className="absolute inset-0 flex items-center justify-center bg-brand-ash">
+                <span className="text-5xl">🐾</span>
+              </div>
               <SafeImage
-                src="/images/crew/tosha-portrait.jpg"
+                src="/images/crew/tosha.jpg"
                 alt="Tosha the pug — chief morale officer"
                 fill
                 className="object-cover"
                 sizes="192px"
               />
-              <div className="absolute inset-0 flex items-center justify-center -z-0 bg-brand-ash">
-                <span className="text-5xl">🐾</span>
-              </div>
             </div>
 
             <div className="bg-brand-charcoal border border-dashed border-brand-orange/30 rounded-2xl p-10">

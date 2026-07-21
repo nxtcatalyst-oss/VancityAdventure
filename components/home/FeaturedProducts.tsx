@@ -1,7 +1,6 @@
 'use client'
 
 import Image from 'next/image'
-import Link from 'next/link'
 import { ArrowRight, ShoppingBag } from 'lucide-react'
 import FadeUp from '@/components/ui/FadeUp'
 import SectionLabel from '@/components/ui/SectionLabel'
@@ -72,7 +71,7 @@ export default function FeaturedProducts() {
                     }}
                   />
                   {/* Placeholder */}
-                  <div className="absolute inset-0 flex items-center justify-center -z-0 bg-brand-ash">
+                  <div className="absolute inset-0 flex items-center justify-center -z-10 bg-brand-ash">
                     <ShoppingBag size={48} className="text-brand-ash/50" />
                   </div>
                 </div>

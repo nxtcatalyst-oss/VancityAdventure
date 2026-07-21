@@ -70,6 +70,9 @@ function CrewCard({ member }: { member: CrewMember }) {
     >
       {/* Portrait */}
       <div className="relative w-full aspect-square overflow-hidden bg-brand-ash">
+        <div className="absolute inset-0 flex items-center justify-center bg-brand-ash">
+          <span className="font-display text-[80px] text-brand-ash/50">{member.name[0]}</span>
+        </div>
         <Image
           src={member.image}
           alt={`${member.name} - ${member.role}`}
@@ -77,14 +80,9 @@ function CrewCard({ member }: { member: CrewMember }) {
           className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
           sizes="(max-width: 768px) 100vw, 33vw"
           onError={(e) => {
-            // Hide broken image, show fallback bg
             ;(e.target as HTMLImageElement).style.display = 'none'
           }}
         />
-        {/* Placeholder shown when image is missing */}
-        <div className="absolute inset-0 flex items-center justify-center bg-brand-ash -z-0">
-          <span className="font-display text-[80px] text-brand-ash/50">{member.name[0]}</span>
-        </div>
       </div>
 
       {/* Info */}

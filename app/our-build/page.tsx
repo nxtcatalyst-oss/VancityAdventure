@@ -133,7 +133,7 @@ export default function OurBuildPage() {
                   sizes="100vw"
                   onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
                 />
-                <div className="absolute inset-0 flex items-center justify-center bg-brand-ash/80 -z-0">
+                <div className="absolute inset-0 flex items-center justify-center bg-brand-ash/80 -z-10">
                   <p className="font-display text-2xl text-brand-smoke uppercase">After: 2025</p>
                 </div>
               </div>
@@ -143,16 +143,9 @@ export default function OurBuildPage() {
                 className="absolute inset-0 overflow-hidden"
                 style={{ width: `${sliderPos}%` }}
               >
-                <Image
-                  src="/images/truck/before.jpg"
-                  alt="RAM 1500 stock in 2020"
-                  fill
-                  className="object-cover"
-                  sizes="100vw"
-                  onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
-                />
-                <div className="absolute inset-0 flex items-center justify-center bg-brand-charcoal/80 -z-0">
+                <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-brand-charcoal to-brand-dark">
                   <p className="font-display text-2xl text-brand-smoke uppercase">Before: 2020</p>
+                  <p className="font-body text-xs text-brand-smoke/60 uppercase tracking-widest mt-2">Photo coming soon</p>
                 </div>
               </div>
 
