@@ -10,7 +10,7 @@ const crew: CrewMember[] = [
   {
     name: 'Daryl',
     role: 'Builder. Creator. Overlander.',
-    bio: 'Daryl spent 20 years in construction before a pandemic and a RAM 1500 changed everything. Now he chases roads that do not exist on maps.',
+    bio: 'Daryl drove the backroads of British Columbia for years. In 2020, he started filming them with his son Cayden.',
     image: '/images/crew/daryl.jpg',
   },
   {

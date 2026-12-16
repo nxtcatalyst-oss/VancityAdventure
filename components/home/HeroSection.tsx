@@ -25,13 +25,16 @@ export default function HeroSection() {
           muted
           loop
           playsInline
-          className="absolute inset-0 w-full h-full object-cover"
-          src="/videos/HeroLoop.mp4"
-        />
+          className="absolute inset-0 w-full h-full object-cover object-[64%_center] md:object-center"
+          poster="/videos/VanCity-River.jpg"
+          aria-hidden="true"
+        >
+          <source src="/videos/VanCity-River.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
+        </video>
       </div>
 
       {/* Dark gradient overlay from bottom */}
-      <div className="absolute inset-0 z-[1] bg-gradient-to-t from-brand-dark via-brand-dark/40 to-transparent" />
+      <div className="absolute inset-0 z-[1] bg-gradient-to-t from-brand-dark/25 via-brand-dark/40 to-transparent" />
 
       {/* Orange glow behind hero text */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] rounded-full bg-brand-orange/10 blur-[120px] z-[1]" />

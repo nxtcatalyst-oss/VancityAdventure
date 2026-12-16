@@ -67,16 +67,10 @@ export default function AboutPage() {
               </h2>
               <div className="space-y-4 font-body text-base text-brand-cream/75 leading-relaxed">
                 <p>
-                  Daryl grew up on a small farm outside Vancouver. He spent two decades in construction, launched concerts, and ran a modeling agency. He has done things most people only talk about, and he has paid a price for some of them.
+                  Daryl grew up on a small farm outside Vancouver. He spent two decades in construction, put on concerts, and ran a modeling agency.
                 </p>
                 <p>
-                  In April 2020, the pandemic wiped out $250,000 in contracted work in a single week. Daryl did not sit still. He loaded up his RAM 1500 with his son Cayden and their pug Tosha, grabbed a camera, and drove into the mountains.
-                </p>
-                <p>
-                  That trip became a video. The video became a channel. The channel became a community.
-                </p>
-                <p>
-                  Daryl is not chasing fame. He is a builder who documents what he builds: the trails, the memories, and the relationship with his son.
+                  Long before he picked up a camera, Daryl knew the backroads of British Columbia. On April 3, 2020, he and his son Cayden set out for a place Daryl had never been. Daryl tells the story <a className="text-brand-orange underline underline-offset-4" href="#how-it-started">in his own words</a> below.
                 </p>
               </div>
               <Link
@@ -185,7 +179,7 @@ export default function AboutPage() {
       </section>
 
       {/* Origin Story */}
-      <section className="section-pad topo-overlay bg-brand-charcoal relative">
+      <section id="how-it-started" className="section-pad scroll-mt-20 topo-overlay bg-brand-charcoal relative">
         <div className="relative z-[2] max-w-7xl mx-auto px-6">
           <FadeUp className="text-center mb-14">
             <SectionLabel>How It Started</SectionLabel>
@@ -198,24 +192,26 @@ export default function AboutPage() {
             <FadeUp>
               <div className="space-y-4 font-body text-base text-brand-cream/75 leading-relaxed">
                 <p>
-                  I called my childhood friend Chrome looking for parade music. He had left DJing behind and was filming his life on YouTube instead, under the name Vancity Vanlife. One conversation later, I was obsessed with the idea of making content.
+                  I called Chrome, a friend of mine since the &apos;90s, looking for parade music. He&apos;d left DJing behind and was filming his life on YouTube instead, under the name Vancity Vanlife. He&apos;s The Chrome Project now. One conversation later, I was obsessed with the idea of making content.
                 </p>
                 <p>
-                  I filmed my first video in early 2020. Then the pandemic hit. Work stopped. Time opened up. I pointed a camera at the trails instead.
+                  I filmed my first video in early 2020. Then the pandemic hit. Work stopped. Time opened up. So I pointed a camera at the trails instead. These were the backroads and forest service roads of British Columbia I&apos;d been driving for years, this time with a story to tell.
+                </p>
+                <p>
+                  By April 3, 2020, I was at the edge of burnout. I did the only thing that made sense. I grabbed my son Cayden, packed the truck, and drove somewhere I&apos;d never been.
                 </p>
               </div>
             </FadeUp>
             <FadeUp delay={0.15}>
-              <div className="space-y-4 font-body text-base text-brand-cream/75 leading-relaxed">
-                <p>
-                  By April 3, 2020, I was at the edge of burnout. So I did the only thing that made sense: I grabbed my son, packed the truck, and drove somewhere I had never been.
+              <div className="space-y-5 font-body text-base text-brand-cream/75 leading-relaxed">
+                <p className="border-l-2 border-brand-orange pl-5 text-xl text-brand-cream leading-relaxed">
+                  That first family road trip taught me something. When you stop worrying about what you&apos;ve lost and start paying attention to what&apos;s in front of you, everything changes.
                 </p>
                 <p>
-                  That first trip taught me something. When you stop worrying about what you have lost and start paying attention to what is in front of you, everything changes.
+                  Vancity Adventure started as a coping mechanism. It became a community. Today we have a family overlanding and adventure travel channel, a <Link href="/our-build" className="underline underline-offset-4">2007 Ram 1500</Link> that&apos;s now past 299,000 km, and hundreds of filmed journeys across Canada, the USA, and Mexico.
                 </p>
-                <p>
-                  Vancity Adventure started as a coping mechanism. It became a community.
-                </p>
+                <p>It became a way of life.</p>
+                <p className="font-display text-3xl tracking-wide text-brand-orange">Daryl</p>
               </div>
             </FadeUp>
           </div>

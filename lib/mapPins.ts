@@ -1,106 +1,33 @@
-import type { AdventurePin } from '@/types'
+// Daryl's video counts by country. Pins represent regions, not filming coordinates.
+type Region = [name: string, longitude: number, latitude: number, videos?: number, notes?: string]
+type Destination = { country: string; videos: number; regions: Region[] }
 
-// Hardcoded seed pins — replace youtube_id values with real video IDs
-// Supabase will eventually be the source of truth (see lib/supabase.ts)
-export const seedPins: AdventurePin[] = [
-  {
-    id: '1',
-    location_name: 'BC Backroads',
-    latitude: 50.1163,
-    longitude: -122.9574,
-    youtube_id: 'REPLACE_WITH_VIDEO_ID',
-    thumbnail_url: '/images/adventures/bc-backroads.jpg',
-    country: 'Canada',
-    year: 2021,
-  },
-  {
-    id: '2',
-    location_name: 'Cariboo Region',
-    latitude: 52.0567,
-    longitude: -122.1419,
-    youtube_id: 'REPLACE_WITH_VIDEO_ID',
-    thumbnail_url: '/images/adventures/cariboo.jpg',
-    country: 'Canada',
-    year: 2022,
-  },
-  {
-    id: '3',
-    location_name: 'Oregon Coast',
-    latitude: 44.6418,
-    longitude: -124.0535,
-    youtube_id: 'REPLACE_WITH_VIDEO_ID',
-    thumbnail_url: '/images/adventures/oregon.jpg',
-    country: 'USA',
-    year: 2022,
-  },
-  {
-    id: '4',
-    location_name: 'Utah Desert',
-    latitude: 37.2982,
-    longitude: -111.4932,
-    youtube_id: 'REPLACE_WITH_VIDEO_ID',
-    thumbnail_url: '/images/adventures/utah.jpg',
-    country: 'USA',
-    year: 2023,
-  },
-  {
-    id: '5',
-    location_name: 'Saskatchewan',
-    latitude: 52.9399,
-    longitude: -106.4509,
-    youtube_id: 'REPLACE_WITH_VIDEO_ID',
-    thumbnail_url: '/images/adventures/saskatchewan.jpg',
-    country: 'Canada',
-    year: 2022,
-  },
-  {
-    id: '6',
-    location_name: 'Cancun / Tulum, Mexico',
-    latitude: 20.2114,
-    longitude: -87.4654,
-    youtube_id: 'REPLACE_WITH_VIDEO_ID',
-    thumbnail_url: '/images/adventures/mexico.jpg',
-    country: 'Mexico',
-    year: 2023,
-  },
-  {
-    id: '7',
-    location_name: 'Costa Rica',
-    latitude: 9.7489,
-    longitude: -83.7534,
-    youtube_id: 'REPLACE_WITH_VIDEO_ID',
-    thumbnail_url: '/images/adventures/costa-rica.jpg',
-    country: 'Costa Rica',
-    year: 2023,
-  },
-  {
-    id: '8',
-    location_name: 'Jamaica',
-    latitude: 18.1096,
-    longitude: -77.2975,
-    youtube_id: 'REPLACE_WITH_VIDEO_ID',
-    thumbnail_url: '/images/adventures/jamaica.jpg',
-    country: 'Jamaica',
-    year: 2023,
-  },
-  {
-    id: '9',
-    location_name: 'Dominican Republic',
-    latitude: 18.7357,
-    longitude: -70.1627,
-    youtube_id: 'REPLACE_WITH_VIDEO_ID',
-    thumbnail_url: '/images/adventures/dominican-republic.jpg',
-    country: 'Dominican Republic',
-    year: 2024,
-  },
-  {
-    id: '10',
-    location_name: 'Iceland',
-    latitude: 64.9631,
-    longitude: -19.0208,
-    youtube_id: 'REPLACE_WITH_VIDEO_ID',
-    thumbnail_url: '/images/adventures/iceland.jpg',
-    country: 'Iceland',
-    year: 2024,
-  },
+export const destinations: Destination[] = [
+  { country: 'Canada', videos: 143, regions: [
+    ['British Columbia', -122.96, 50.12, 134, 'Lower Mainland, Squamish, Whistler to Pemberton, Fraser Valley and Canyon, Cariboo, Shuswap, Kelowna, Manning Park and Vancouver Island'],
+    ['Alberta', -118.08, 52.87, 8, 'Jasper, Athabasca Falls and the expos'],
+    ['Saskatchewan', -106.67, 52.13, 1, 'Saskatoon in a -18 C prairie winter'],
+  ] },
+  // Use the confirmed US total. The supplied state breakdown sums to 56.
+  { country: 'USA', videos: 55, regions: [
+    ['Oregon', -120.5, 44], ['Washington', -120.5, 47.4],
+    ['California', -119.5, 37], ['Arizona', -111.8, 34.3],
+    ['Utah', -111.6, 39.3], ['Colorado', -105.5, 39],
+    ['Idaho', -114.5, 44.2], ['Nevada', -116.8, 39.5],
+    ['Wyoming', -107.5, 43], ['Montana', -110, 47],
+    ['South Dakota', -100, 44.4], ['New Mexico', -106, 34.4],
+  ] },
+  { country: 'Mexico', videos: 15, regions: [
+    ['Quintana Roo', -87.07, 20.63, undefined, 'Playa del Carmen, Xel-Há, Cancún and Isla Mujeres'],
+  ] },
+  { country: 'Costa Rica', videos: 9, regions: [['Guanacaste', -85.45, 10.5]] },
+  { country: 'Jamaica', videos: 9, regions: [['Jamaica', -77.3, 18.1]] },
+  { country: 'Dominican Republic', videos: 9, regions: [['Dominican Republic', -70.16, 18.74]] },
 ]
+
+export const pins = destinations.flatMap(({ country, regions }) =>
+  regions.map(([name, longitude, latitude]) => ({ country, name, longitude, latitude }))
+)
+
+export const channelSearch = (place: string) =>
+  'https://www.youtube.com/@VancityAdventure/search?query=' + encodeURIComponent(place)

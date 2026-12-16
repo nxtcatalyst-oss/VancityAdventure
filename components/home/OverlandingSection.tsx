@@ -45,7 +45,7 @@ export default function OverlandingSection() {
               No resort. No concierge. No cell signal. Just you, your crew, and the trail ahead.
             </p>
             <p>
-              At Vancity Adventure, we have been doing this since 2020. We started with a beat-up RAM 1500 and a GoPro. We now have a fully built rig, a loyal audience, and hundreds of hours of documented exploration across Canada, the USA, Mexico, and beyond.
+              On April 3, 2020, Daryl and Cayden packed the truck and set off for a place Daryl had never been. <Link href="/about#how-it-started" className="text-brand-cream underline underline-offset-4">Read how that trip changed everything.</Link>
             </p>
           </div>
 

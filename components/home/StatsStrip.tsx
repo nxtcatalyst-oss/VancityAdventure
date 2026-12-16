@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from 'react'
 
 const stats = [
   { value: 500000, suffix: '+', label: 'Views' },
-  { value: 50, suffix: '+', label: 'Adventures Filmed' },
-  { value: 15, suffix: '+', label: 'Countries & States' },
+  { value: 200, suffix: '+', label: 'Filmed Journeys' },
+  { value: 6, suffix: '', label: 'Countries' },
   { value: 14, suffix: '', label: 'Brand Partners' },
 ]
 

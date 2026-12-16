@@ -76,7 +76,7 @@ export default function OurBuildPage() {
             </h1>
             <p className="font-body text-base text-brand-smoke mt-4">
               2007 Dodge RAM 1500 SLT &nbsp;&bull;&nbsp; 5.7L V8 Hemi &nbsp;&bull;&nbsp; 4x4 Quad Cab
-              &nbsp;&bull;&nbsp; Built from the ground up since 2020.
+              &nbsp;&bull;&nbsp; Over 299,000 km on the odometer.
             </p>
           </FadeUp>
         </div>
@@ -126,7 +126,7 @@ export default function OurBuildPage() {
               {/* After (right — full width) */}
               <div className="absolute inset-0">
                 <Image
-                  src="/images/truck/after.jpg"
+                  src="/images/truck/after.jpeg"
                   alt="2007 RAM 1500 fully built in 2025"
                   fill
                   className="object-cover"

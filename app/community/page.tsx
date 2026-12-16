@@ -84,7 +84,7 @@ export default function CommunityPage() {
                   </p>
                 </div>
                 <div className="text-center">
-                  <p className="font-display text-5xl text-brand-orange">50+</p>
+                  <p className="font-display text-5xl text-brand-orange">200+</p>
                   <p className="font-body text-xs uppercase tracking-widest text-brand-smoke mt-1">
                     Adventures Documented
                   </p>
