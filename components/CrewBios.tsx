@@ -14,13 +14,13 @@ export const crewBios: Record<string, ReactNode> = {
   Cayden: (
     <>
       <p>
-        Born in 2012, Cayden has been part of Vancity Adventure since the beginning. He runs the camera, contributes to editing, writes, draws, and recently earned his black belt in Taekwondo.
+        Cayden was eight when he and his dad started Vancity Adventure. Now 14, he spends almost as much time behind the camera as he does in front of it. He lines up drone shots, helps edit the videos, and makes a pretty good case for which trail they should take next.
       </p>
       <p>
-        He is also, by every account, the more photogenic member of the crew.
+        He also writes, draws, and holds a black belt in Taekwondo. But the title on his business cards? Boss in Training.
       </p>
       <p>
-        Cayden is growing up on trails, highways, and open water, learning that the world is larger than any screen. Follow along as he builds his own adventure story alongside his dad.
+        As the channel&apos;s resident deal-maker, Cayden puts that title to work. If there&apos;s a vendor to charm, chances are he&apos;s already talking to them.
       </p>
     </>
   ),

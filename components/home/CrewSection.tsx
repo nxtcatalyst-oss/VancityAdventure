@@ -19,7 +19,7 @@ const crew: CrewMember[] = [
   {
     name: 'Cayden',
     role: 'Adventurer. Filmmaker. Black Belt.',
-    bio: 'Born in 2012 and already behind the camera. Cayden is not just along for the ride. He is shaping where it goes.',
+    bio: 'Cayden has been filming adventures with his dad since he was eight. His business cards say "Boss in Training."',
     image: '/images/crew/Cayden.jpg',
   },
   {
