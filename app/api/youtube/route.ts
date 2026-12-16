@@ -132,10 +132,11 @@ export async function GET(request: Request) {
     )
   }
 
-  const allVideos = new URL(request.url).searchParams.get('type') === 'all'
+  const type = new URL(request.url).searchParams.get('type')
+  const allVideos = type === 'all'
 
   try {
-    const videos = await getLatestVideos(allVideos ? 50 : 1)
+    const videos = await getLatestVideos(allVideos || type === 'featured' ? 50 : 1)
 
     if (allVideos) {
       return NextResponse.json(
@@ -148,8 +149,12 @@ export async function GET(request: Request) {
       return NextResponse.json({ error: 'No public videos found.' }, { status: 404 })
     }
 
+    // Prefer longer episodes in the homepage feature.
+    const episode = type === 'featured' ? videos.find(({ duration }) =>
+      duration.split(':').reduce((total, part) => total * 60 + Number(part), 0) > 180
+    ) : undefined
     return NextResponse.json(
-      { video: videos[0] },
+      { video: episode ?? videos[0] },
       { headers: { 'Cache-Control': 'public, s-maxage=1800, stale-while-revalidate=86400' } },
     )
   } catch (error) {
