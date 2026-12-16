@@ -55,10 +55,10 @@ export default function Nav() {
           {/* Logo */}
           <Link href="/" className="shrink-0" onClick={closeMobile} aria-label="Vancity Adventure">
             <Image
-              src="/logo.png"
+              src="/logo.png?v=2"
               alt="Vancity Adventure"
-              width={220}
-              height={100}
+              width={219}
+              height={146}
               className="h-14 w-auto"
               priority
             />

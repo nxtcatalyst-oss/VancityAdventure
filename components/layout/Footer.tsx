@@ -94,10 +94,10 @@ export default function Footer() {
           <div className="space-y-4">
             <Link href="/" aria-label="Vancity Adventure">
               <Image
-                src="/logo.png"
+                src="/logo.png?v=2"
                 alt="Vancity Adventure"
-                width={200}
-                height={91}
+                width={201}
+                height={134}
                 className="h-12 w-auto"
               />
             </Link>
