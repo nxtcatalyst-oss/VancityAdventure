@@ -117,16 +117,21 @@ export default function OurBuildPage() {
 
           <FadeUp>
             <div
-              className="relative aspect-video rounded-xl overflow-hidden select-none cursor-ew-resize bg-brand-dark"
-              onMouseMove={(e) => dragging && handleSlider(e)}
-              onMouseDown={() => setDragging(true)}
-              onMouseUp={() => setDragging(false)}
-              onMouseLeave={() => setDragging(false)}
+              className="relative aspect-video rounded-xl overflow-hidden select-none touch-pan-y cursor-ew-resize bg-brand-dark"
+              onPointerMove={(e) => dragging && handleSlider(e)}
+              onPointerDown={(e) => {
+                e.currentTarget.setPointerCapture(e.pointerId)
+                setDragging(true)
+                handleSlider(e)
+              }}
+              onPointerUp={() => setDragging(false)}
+              onLostPointerCapture={() => setDragging(false)}
             >
               {/* After (right — full width) */}
               <div className="absolute inset-0">
                 <Image
                   src="/images/truck/after.jpeg"
+                  draggable={false}
                   alt="2007 RAM 1500 fully built in 2025"
                   fill
                   className="object-cover"
@@ -141,12 +146,16 @@ export default function OurBuildPage() {
               {/* Before (left — clipped) */}
               <div
                 className="absolute inset-0 overflow-hidden"
-                style={{ width: `${sliderPos}%` }}
+                style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
               >
-                <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-brand-charcoal to-brand-dark">
-                  <p className="font-display text-2xl text-brand-smoke uppercase">Before: 2020</p>
-                  <p className="font-body text-xs text-brand-smoke/60 uppercase tracking-widest mt-2">Photo coming soon</p>
-                </div>
+                <Image
+                  src="/images/truck/before.jpeg"
+                  alt="Stock RAM 1500 before the 2020 build"
+                  fill
+                  className="object-cover"
+                  sizes="100vw"
+                  draggable={false}
+                />
               </div>
 
               {/* Divider handle */}
