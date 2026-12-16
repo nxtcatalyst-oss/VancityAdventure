@@ -27,7 +27,7 @@ export default function AdventureMap() {
           <div key={country} className="border-t border-brand-ash py-5">
             <a href={channelSearch(country)} target="_blank" rel="noopener noreferrer"
               className="flex justify-between items-center gap-3 text-brand-cream hover:text-brand-orange">
-              <h3 className="font-display text-3xl uppercase">{country} &nearr;</h3>
+              <h3 className="font-display text-3xl uppercase">{country}</h3>
               <span className="text-brand-orange text-sm whitespace-nowrap">{videos} videos</span>
             </a>
             {regions.length > 1 ? (
