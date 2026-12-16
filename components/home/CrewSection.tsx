@@ -1,5 +1,8 @@
 'use client'
 
+import { useRef } from 'react'
+import { ArrowRight, X } from 'lucide-react'
+import { crewBios } from '@/components/CrewBios'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
 import SectionLabel from '@/components/ui/SectionLabel'
@@ -60,9 +63,10 @@ export default function CrewSection() {
 }
 
 function CrewCard({ member }: { member: CrewMember }) {
+  const dialog = useRef<HTMLDialogElement>(null)
   return (
     <motion.div
-      className="group relative bg-brand-dark rounded-xl overflow-hidden border-t-[3px] border-brand-orange hover:-translate-y-[6px] hover:shadow-orange-glow transition-all duration-300"
+      className="group relative flex flex-col bg-brand-dark rounded-xl overflow-hidden border-t-[3px] border-brand-orange hover:-translate-y-[6px] hover:shadow-orange-glow transition-all duration-300"
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
@@ -101,6 +105,41 @@ function CrewCard({ member }: { member: CrewMember }) {
           {member.bio}
         </p>
       </div>
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        aria-label={`Read full bio for ${member.name}`}
+        onClick={() => dialog.current?.showModal()}
+        className="mt-auto flex items-center gap-2 px-6 pb-6 text-sm font-medium text-brand-orange after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-white"
+      >
+        Read full bio
+        <ArrowRight size={16} aria-hidden className="transition-transform group-hover:translate-x-1" />
+      </button>
+      <dialog
+        ref={dialog}
+        aria-labelledby={`bio-${member.name}`}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close()
+        }}
+        className="m-auto max-h-[85dvh] w-[92vw] max-w-xl overflow-y-auto overscroll-contain rounded-xl border-t-[3px] border-brand-orange bg-brand-charcoal p-0 text-brand-cream shadow-2xl backdrop:bg-black/80"
+      >
+        <div className="p-6 sm:p-9">
+          <div className="flex items-start gap-4">
+            <Image src={member.image} alt="" width={72} height={72} className="h-[72px] w-[72px] rounded-full object-cover" />
+            <div className="flex-1">
+              <h3 id={`bio-${member.name}`} className="font-display text-4xl uppercase">{member.name}</h3>
+              <p className="text-xs uppercase tracking-wider text-brand-orange">{member.role}</p>
+            </div>
+            <button type="button" aria-label="Close bio" onClick={() => dialog.current?.close()}
+              className="grid h-11 w-11 place-items-center rounded-full bg-brand-dark hover:text-brand-orange">
+              <X size={20} />
+            </button>
+          </div>
+          <div className="mt-6 space-y-4 border-t border-white/10 pt-5 font-body leading-relaxed text-brand-cream/90">
+            {crewBios[member.name]}
+          </div>
+        </div>
+      </dialog>
     </motion.div>
   )
 }
