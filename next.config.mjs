@@ -8,6 +8,7 @@ const nextConfig = {
     unoptimized: process.env.NODE_ENV === 'development',
     remotePatterns: [
       { protocol: 'https', hostname: 'img.youtube.com' },
+      { protocol: 'https', hostname: 'cdn.shopify.com' },
       { protocol: 'https', hostname: 'i.ytimg.com' },
       { protocol: 'https', hostname: '*.supabase.co' },
       { protocol: 'https', hostname: 'images.unsplash.com' },
