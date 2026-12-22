@@ -8,6 +8,26 @@ import type { Testimonial } from '@/types'
 
 const testimonials: Testimonial[] = [
   {
+    quote: "Vancity Adventure is the real deal — a dad, his son, and their pug exploring BC and beyond in a Ram. No fake, just family, trails, and heart.",
+    author: 'Rachel',
+  },
+  {
+    quote: "Best family overlanding channel out there. Daryl and Cayden show you places most people never reach, and Tosha steals every scene.",
+    author: 'Adam',
+  },
+  {
+    quote: "If you love BC backroads, camping, and honest adventure, subscribe. Every episode feels like you're riding along with family.",
+    author: 'Jason',
+  },
+  {
+    quote: "Daryl doesn't quit — snow, rain, breakdowns, he keeps pushing. That's why Vancity Adventure inspires so many of us to get out there.",
+    author: 'Bev',
+  },
+  {
+    quote: "Authentic, cinematic, and Canadian through and through. Vancity Adventure makes you proud of BC and hungry for your next trip.",
+    author: 'John',
+  },
+  {
     quote: "Daryl, Cayden, and Tosha's passion for exploration is infectious. Their videos always leave me inspired to get out and explore.",
     author: 'Jan',
   },
