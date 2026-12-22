@@ -20,7 +20,7 @@ const crew: CrewMember[] = [
     name: 'Cayden',
     role: 'Adventurer. Filmmaker. Black Belt.',
     bio: 'Cayden has been filming adventures with his dad since he was eight. His business cards say "Boss in Training."',
-    image: '/images/crew/Cayden.jpg',
+    image: '/images/crew/cayden-campsite.jpg',
   },
   {
     name: 'Tosha',

@@ -72,21 +72,21 @@ export default function CommunityPage() {
             <FadeUp delay={0.15}>
               <div className="bg-brand-dark rounded-2xl p-8 border border-brand-ash space-y-6">
                 <div className="text-center pb-6 border-b border-brand-ash">
-                  <p className="font-display text-5xl text-brand-orange">14</p>
+                  <p className="font-display text-5xl text-brand-orange">28</p>
                   <p className="font-body text-xs uppercase tracking-widest text-brand-smoke mt-1">
                     Brand Partners Trust Us
                   </p>
                 </div>
                 <div className="text-center pb-6 border-b border-brand-ash">
-                  <p className="font-display text-5xl text-brand-orange">500K+</p>
+                  <p className="font-display text-5xl text-brand-orange">1.9M</p>
                   <p className="font-body text-xs uppercase tracking-widest text-brand-smoke mt-1">
-                    Views Across All Platforms
+                    Views to Date
                   </p>
                 </div>
                 <div className="text-center">
-                  <p className="font-display text-5xl text-brand-orange">200+</p>
+                  <p className="font-display text-5xl text-brand-orange">650+</p>
                   <p className="font-body text-xs uppercase tracking-widest text-brand-smoke mt-1">
-                    Adventures Documented
+                    Filmed Journeys
                   </p>
                 </div>
               </div>
