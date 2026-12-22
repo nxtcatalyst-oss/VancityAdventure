@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import Image from 'next/image'
 import FadeUp from '@/components/ui/FadeUp'
 import SectionLabel from '@/components/ui/SectionLabel'
@@ -49,6 +50,11 @@ export default function SponsorsMarquee() {
             <SponsorItem key={`b-${sponsor.name}`} sponsor={sponsor} />
           ))}
         </div>
+      </div>
+      <div className="text-center mt-10">
+        <Link href="/sponsors" className="font-body font-semibold text-brand-dark underline underline-offset-4 hover:text-brand-orange">
+          Meet our sponsors →
+        </Link>
       </div>
     </section>
   )
