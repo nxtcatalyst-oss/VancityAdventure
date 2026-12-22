@@ -11,51 +11,65 @@ export const metadata: Metadata = {
 
 const featured = [
   {
-    name: 'ICECO',
-    category: 'Portable refrigeration',
-    image: '/images/sponsors/iceco.jpg',
-    description: 'An ICECO fridge keeps groceries cold between town stops, even when the next campsite is hours down a gravel road.',
+    name: 'Dog House',
+    product: 'Rooftop tents',
+    href: 'https://www.doghousetents.com/',
+    image: '/images/sponsors/dog-house-banner.jpg',
+    width: 2048,
+    height: 850,
   },
   {
-    name: 'Pacbrake',
-    category: 'Towing & hauling',
-    image: '/images/sponsors/pacbrake.jpg',
-    description: 'A full load of water, tools and camping gear adds up. Pacbrake makes suspension upgrades for trucks carrying that extra weight.',
+    name: 'Galaxy Auto',
+    product: 'Truck canopies',
+    href: 'https://galaxyauto.ca/collections/canopy',
+    image: '/images/sponsors/galaxy-auto-banner.jpg',
+    width: 1947,
+    height: 808,
   },
   {
-    name: 'Black Rhino',
-    category: 'Off-road wheels',
-    image: '/images/sponsors/black-rhino.jpg',
-    description: 'Black Rhino wheels carry the Ram from pavement to the rocky forest roads of British Columbia.',
+    name: 'Diode Dynamics',
+    product: 'Off-road lighting',
+    href: 'https://www.diodedynamics.com/',
+    image: '/images/sponsors/diode-dynamics-banner.jpg',
+    width: 2048,
+    height: 851,
   },
   {
-    name: 'Crocodile Cloth',
-    category: 'Camp cleanup',
-    image: '/images/sponsors/crocodile-cloth.jpg',
-    description: 'After a muddy recovery, Crocodile Cloth wipes help get the grime off our gear before it goes back in the truck.',
+    name: 'weBoost',
+    product: 'Cell signal boosters',
+    href: 'https://weboost.pxf.io/Vancity',
+    image: '/images/sponsors/weboost-banner.jpg',
+    width: 1947,
+    height: 808,
   },
   {
-    name: 'Adrenaline Bumpers',
-    category: 'Steel bumpers',
-    image: '/images/sponsors/adrenaline-bumpers.jpg',
-    description: 'Adrenaline builds custom steel bumpers that protect the truck on tight trails and rocky approaches.',
+    name: 'Renogy',
+    product: 'Off-grid power',
+    href: 'https://ca.renogy.com/',
+    image: '/images/sponsors/renogy-banner.jpg',
+    width: 1945,
+    height: 808,
   },
   {
-    name: 'RAM',
-    category: 'Our adventure truck',
-    image: '/images/sponsors/ram.jpg',
-    description: 'The Ram 1500 is home base for Daryl, Cayden and Tosha, from weekend trips in BC to long drives across North America.',
+    name: 'Falken Tires',
+    product: 'WILDPEAK A/T4W',
+    href: 'https://www.falkentire.com/wildpeak/at4w',
+    image: '/images/sponsors/falken-tires-banner.jpg',
+    width: 1893,
+    height: 831,
   },
 ]
 
 const sponsors = [
+  { name: 'ICECO', category: 'Portable refrigeration', image: '/images/sponsors/iceco.jpg' },
+  { name: 'Pacbrake', category: 'Towing & hauling', image: '/images/sponsors/pacbrake.jpg' },
+  { name: 'Black Rhino', category: 'Off-road wheels', image: '/images/sponsors/black-rhino.jpg' },
+  { name: 'Crocodile Cloth', category: 'Camp cleanup', image: '/images/sponsors/crocodile-cloth.jpg' },
+  { name: 'Adrenaline Bumpers', category: 'Steel bumpers', image: '/images/sponsors/adrenaline-bumpers.jpg' },
+  { name: 'RAM', category: 'Our adventure truck', image: '/images/sponsors/ram.jpg' },
   { name: 'Auxbeam', category: 'Lighting', image: '' },
-  { name: 'WeBoost', category: 'Connectivity', image: '/images/sponsors/weboost.png' },
   { name: 'Adams Off Road', category: 'Recovery', image: '/images/sponsors/adams-off-road.png' },
-  { name: 'Renogy', category: 'Solar', image: '/images/sponsors/renogy.png' },
   { name: 'Trio Flatmount', category: 'Mounting', image: '/images/sponsors/trio-flatmount.png' },
-  { name: 'Falken Tires', category: 'Tires', image: '/images/sponsors/falken-tires.png' },
-  { name: 'Galaxy Auto', category: 'Accessories', image: '/images/sponsors/galaxy-auto.png' },
   { name: 'Victron Energy', category: 'Power', image: '/images/sponsors/victron-energy.png' },
   { name: 'ARB', category: 'Adventure Gear', image: '/images/sponsors/arb.png' },
   { name: 'K&N Filters', category: 'Performance', image: '/images/sponsors/kn-filters.png' },
@@ -72,25 +86,41 @@ export default function SponsorsPage() {
               Featured Sponsors
             </h1>
             <p className="font-body text-base text-brand-cream/60 mt-4 max-w-xl leading-relaxed">
-              Meet the six partners behind our truck, our camp kitchen and the gear we bring along on BC’s backroads.
+              Meet the six partners behind the gear we use on BC’s backroads, from the tires on our truck to the tent on its roof.
             </p>
           </FadeUp>
         </div>
       </section>
 
       <section aria-label="Featured sponsors" className="bg-brand-dark pb-16">
-        <div className="max-w-7xl mx-auto px-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {featured.map((partner) => (
-            <article key={partner.name} className="rounded-xl overflow-hidden bg-brand-charcoal border border-brand-ash">
-              <div className="relative h-48 bg-white">
-                <SafeImage src={partner.image} alt="" fill sizes="192px" className="object-contain" />
+        <div className="max-w-7xl mx-auto px-6 space-y-10">
+          {featured.map((partner, index) => (
+            <a
+              key={partner.name}
+              href={partner.href}
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+              className="group block rounded-xl overflow-hidden bg-brand-charcoal focus-visible:ring-2 focus-visible:ring-brand-orange"
+            >
+              <SafeImage
+                src={partner.image}
+                alt=""
+                width={partner.width}
+                height={partner.height}
+                priority={index === 0}
+                sizes="(min-width: 1280px) 1232px, calc(100vw - 48px)"
+                className="w-full h-auto"
+              />
+              <div className="flex items-center justify-between gap-3 px-4 py-3 sm:px-6">
+                <h2 className="font-display uppercase text-2xl text-brand-cream group-hover:text-brand-orange">
+                  {partner.name}
+                </h2>
+                <span className="flex items-center gap-2 text-right font-body text-sm text-brand-cream">
+                  {partner.product}
+                  <ExternalLink size={16} className="shrink-0 text-brand-orange" aria-hidden />
+                </span>
               </div>
-              <div className="p-6">
-                <SectionLabel>{partner.category}</SectionLabel>
-                <h2 className="font-display text-3xl uppercase text-brand-cream">{partner.name}</h2>
-                <p className="mt-3 font-body text-brand-cream/80 leading-relaxed">{partner.description}</p>
-              </div>
-            </article>
+            </a>
           ))}
         </div>
       </section>
@@ -98,11 +128,11 @@ export default function SponsorsPage() {
       <section className="section-pad bg-brand-charcoal">
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="font-display text-4xl uppercase text-brand-cream mb-8">More Partners</h2>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
             {sponsors.map((sponsor, i) => (
-              <FadeUp key={sponsor.name} delay={(i % 5) * 0.06}>
+              <FadeUp key={sponsor.name} delay={(i % 6) * 0.06}>
                 <div className="group flex flex-col items-center gap-3 bg-brand-dark rounded-xl p-6 hover:border-brand-orange border border-brand-ash transition-all duration-300">
-                  <div className="relative w-full h-12">
+                  <div className="relative w-full h-12 rounded bg-white">
                     {sponsor.image ? (
                       <SafeImage
                         src={sponsor.image}

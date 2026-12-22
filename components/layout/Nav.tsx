@@ -12,6 +12,7 @@ const navLinks = [
   { href: '/adventures', label: 'Adventures' },
   { href: '/our-build', label: 'Our Build' },
   { href: '/community', label: 'Community' },
+  { href: '/sponsors', label: 'Sponsors' },
   { href: '/shop', label: 'Shop' },
 ]
 
@@ -65,14 +66,14 @@ export default function Nav() {
           </Link>
 
           {/* Desktop nav links */}
-          <ul className="hidden lg:flex items-center gap-8">
+          <ul className="hidden lg:flex items-center gap-4 xl:gap-8">
             {navLinks.map((link) => {
               const isActive = pathname === link.href
               return (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className={`relative font-body text-sm uppercase tracking-[0.12em] group transition-colors duration-200 ${
+                    className={`relative whitespace-nowrap font-body text-xs xl:text-sm uppercase tracking-[0.12em] group transition-colors duration-200 ${
                       isActive ? 'text-brand-orange' : 'text-brand-cream hover:text-brand-orange'
                     }`}
                   >
