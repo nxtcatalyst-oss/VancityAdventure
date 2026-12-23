@@ -41,8 +41,8 @@ export default function CrewSection() {
       <div className="max-w-7xl mx-auto px-6">
         <FadeUp className="text-center mb-14">
           <SectionLabel>The Crew</SectionLabel>
-          <h2 className="font-display text-display text-brand-cream uppercase">
-            Meet the Team
+          <h2 className="font-display text-display text-brand-cream uppercase text-balance">
+            Adventure Runs in the Family
           </h2>
         </FadeUp>
 

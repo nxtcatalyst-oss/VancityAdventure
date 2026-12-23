@@ -57,9 +57,9 @@ export default function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: 'easeOut', delay: 0.25 }}
         >
-          Find Your
+          Overlanding
           <br />
-          <span className="text-brand-orange">Adventure</span>
+          <span className="text-brand-orange">Together</span>
         </motion.h1>
 
         <motion.p
