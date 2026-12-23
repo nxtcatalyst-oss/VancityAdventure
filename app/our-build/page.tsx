@@ -1,57 +1,11 @@
 'use client'
 
+import { gearPartners } from '@/lib/gearPartners'
 import { useState } from 'react'
 import Image from 'next/image'
-import { ExternalLink } from 'lucide-react'
 import FadeUp from '@/components/ui/FadeUp'
 import SectionLabel from '@/components/ui/SectionLabel'
-import type { BuildItem } from '@/types'
-
-type Tab = 'Interior' | 'Exterior' | 'Rack System' | 'Adventure Gear' | 'Filming Kit'
-
-const tabs: Tab[] = ['Interior', 'Exterior', 'Rack System', 'Adventure Gear', 'Filming Kit']
-
-const buildItems: Record<Tab, BuildItem[]> = {
-  Interior: [
-    { name: 'Boost pedal', brand: 'Pacbrake' },
-    { name: 'Stereo upgrade', brand: 'Alpine' },
-    { name: 'LED interior lighting', brand: 'Auxbeam' },
-    { name: 'Cell signal booster', brand: 'WeBoost' },
-    { name: 'Solar charge controller', brand: 'Victron Energy' },
-    { name: 'Lithium battery bank', brand: 'Renogy' },
-  ],
-  Exterior: [
-    { name: 'Front bumper', brand: 'Adrenaline Bumpers' },
-    { name: 'Rear bumper', brand: 'Adrenaline Bumpers' },
-    { name: 'Wheels', brand: 'Black Rhino' },
-    { name: 'All-terrain tires', brand: 'Falken Tires' },
-    { name: 'LED light bar', brand: 'Auxbeam' },
-    { name: 'Body armor', brand: 'Galaxy Auto' },
-  ],
-  'Rack System': [
-    { name: 'Overland rack mount', brand: 'Trio Flatmount' },
-    { name: 'Roof tent bracket system', brand: 'Trio Flatmount' },
-    { name: 'Jerry can holders', brand: 'ARB' },
-    { name: 'Hi-lift jack mount', brand: 'ARB' },
-    { name: 'Recovery track holders', brand: 'ARB' },
-  ],
-  'Adventure Gear': [
-    { name: 'Air compressor', brand: 'ARB' },
-    { name: 'Recovery boards', brand: 'ARB' },
-    { name: 'Portable fridge', brand: 'ARB' },
-    { name: 'Traction boards', brand: 'Adams Off Road' },
-    { name: 'First aid kit', brand: 'Adventure Medical' },
-    { name: 'Cold air intake', brand: 'K&N Filters' },
-  ],
-  'Filming Kit': [
-    { name: 'Action camera', brand: 'GoPro' },
-    { name: 'Drone', brand: 'DJI' },
-    { name: 'Mirrorless camera', brand: 'Sony' },
-    { name: 'Gimbal stabilizer', brand: 'DJI' },
-    { name: 'Wireless microphone', brand: 'Rode' },
-    { name: 'Portable SSD', brand: 'Samsung' },
-  ],
-}
+import { buildItems, tabs, type Tab } from '@/lib/buildItems'
 
 export default function OurBuildPage() {
   const [activeTab, setActiveTab] = useState<Tab>('Exterior')
@@ -191,6 +145,7 @@ export default function OurBuildPage() {
               {tabs.map((tab) => (
                 <button
                   key={tab}
+                  aria-pressed={activeTab === tab}
                   onClick={() => setActiveTab(tab)}
                   className={`font-body text-sm uppercase tracking-widest px-5 py-2.5 rounded transition-all duration-200 ${
                     activeTab === tab
@@ -207,45 +162,40 @@ export default function OurBuildPage() {
           {/* Build table */}
           <FadeUp>
             <div className="rounded-xl overflow-hidden border border-brand-ash">
-              <table className="w-full">
+              <table aria-label={activeTab} className="w-full table-fixed break-words">
                 <thead>
                   <tr className="bg-brand-charcoal">
-                    <th className="font-body text-xs uppercase tracking-widest text-brand-smoke text-left px-6 py-4">
+                    <th className="font-body text-xs uppercase tracking-widest text-brand-smoke text-left px-3 sm:px-6 py-4 w-2/5">
                       Item
                     </th>
-                    <th className="font-body text-xs uppercase tracking-widest text-brand-smoke text-left px-6 py-4">
-                      Brand
+                    <th className="font-body text-xs uppercase tracking-widest text-brand-smoke text-left px-3 sm:px-6 py-4">
+                      Brand or model
                     </th>
-                    <th className="px-6 py-4 w-12" />
                   </tr>
                 </thead>
                 <tbody>
                   {buildItems[activeTab].map((item, i) => (
                     <tr
-                      key={item.name}
+                      key={item.name + item.brand}
                       className={`border-t border-brand-ash hover:bg-brand-orange/5 transition-colors ${
                         i % 2 === 0 ? 'bg-brand-dark' : 'bg-brand-charcoal/40'
                       }`}
                     >
-                      <td className="font-body text-sm text-brand-cream px-6 py-4">{item.name}</td>
-                      <td className="font-body text-sm text-brand-orange px-6 py-4">{item.brand}</td>
-                      <td className="px-6 py-4">
-                        {item.href && (
-                          <a
-                            href={item.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-brand-smoke hover:text-brand-orange transition-colors"
-                            aria-label={`View ${item.brand}`}
-                          >
-                            <ExternalLink size={14} />
-                          </a>
-                        )}
-                      </td>
+                      <td className="font-body text-sm text-brand-cream px-3 sm:px-6 py-4">{item.name}</td>
+                      <td className="font-body text-sm text-brand-orange px-3 sm:px-6 py-4">{item.brand}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
+            </div>
+            <div className="mt-12">
+              <h3 className="font-display text-3xl uppercase text-brand-cream">Gear Partners</h3>
+              <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3 font-body text-sm text-brand-cream/80">
+                {gearPartners.map(name => <li key={name}>{name}</li>)}
+              </ul>
+              <a href="/sponsors" className="mt-5 inline-block text-brand-orange underline underline-offset-4">
+                Meet all our partners &rarr;
+              </a>
             </div>
           </FadeUp>
         </div>

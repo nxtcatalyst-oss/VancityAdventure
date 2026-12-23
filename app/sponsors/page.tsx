@@ -1,3 +1,4 @@
+import { additionalPartners } from '@/lib/gearPartners'
 import type { Metadata } from 'next'
 import SafeImage from '@/components/ui/SafeImage'
 import { ExternalLink, Mail } from 'lucide-react'
@@ -67,12 +68,13 @@ const sponsors = [
   { name: 'Crocodile Cloth', category: 'Camp cleanup', image: '/images/sponsors/crocodile-cloth.jpg' },
   { name: 'Adrenaline Bumpers', category: 'Steel bumpers', image: '/images/sponsors/adrenaline-bumpers.jpg' },
   { name: 'RAM', category: 'Our adventure truck', image: '/images/sponsors/ram.jpg' },
-  { name: 'Auxbeam', category: 'Lighting', image: '' },
+  { name: 'Auxbeam', category: 'Lighting', image: '/images/sponsors/auxbeam.png' },
   { name: 'Adams Off Road', category: 'Recovery', image: '/images/sponsors/adams-off-road.png' },
   { name: 'Trio Flatmount', category: 'Mounting', image: '/images/sponsors/trio-flatmount.png' },
   { name: 'Victron Energy', category: 'Power', image: '/images/sponsors/victron-energy.png' },
   { name: 'ARB', category: 'Adventure Gear', image: '/images/sponsors/arb.png' },
   { name: 'K&N Filters', category: 'Performance', image: '/images/sponsors/kn-filters.png' },
+  ...additionalPartners.map(partner => ({ ...partner, image: '' })),
 ]
 
 export default function SponsorsPage() {
@@ -143,12 +145,12 @@ export default function SponsorsPage() {
                       />
                     ) : (
                       <div className="absolute inset-0 flex items-center justify-center">
-                        <span className="font-display text-sm text-brand-smoke text-center">{sponsor.name}</span>
+                        <span className="font-display text-xl text-brand-dark text-center">{sponsor.name}</span>
                       </div>
                     )}
                   </div>
                   <div className="text-center">
-                    <p className="font-body text-xs text-brand-cream/70 font-medium">{sponsor.name}</p>
+                    {sponsor.image && <p className="font-body text-xs text-brand-cream/70 font-medium">{sponsor.name}</p>}
                     <p className="font-body text-[10px] uppercase tracking-widest text-brand-smoke mt-0.5">{sponsor.category}</p>
                   </div>
                 </div>

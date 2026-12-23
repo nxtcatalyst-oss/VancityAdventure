@@ -24,7 +24,6 @@ export interface CrewMember {
   role: string
   bio: string
   image: string
-  accentFont?: boolean
   links?: { label: string; href: string; variant: 'primary' | 'outline' }[]
 }
 

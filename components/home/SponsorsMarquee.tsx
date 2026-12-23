@@ -1,5 +1,6 @@
 'use client'
 
+import { gearPartners } from '@/lib/gearPartners'
 import Link from 'next/link'
 import Image from 'next/image'
 import FadeUp from '@/components/ui/FadeUp'
@@ -21,6 +22,7 @@ const sponsors: SponsorLogo[] = [
   { name: 'Victron Energy', image: '/images/sponsors/victron-energy.png' },
   { name: 'ARB', image: '/images/sponsors/arb.png' },
   { name: "K&N Filters", image: '/images/sponsors/kn-filters.png' },
+  ...gearPartners.map(name => ({ name, image: '' })),
 ]
 
 export default function SponsorsMarquee() {
@@ -41,7 +43,7 @@ export default function SponsorsMarquee() {
       {/* Infinite marquee — two identical rows side by side, CSS animation */}
       {/* Blend the white canvas of the original PNGs into the cream section. */}
       <div className="overflow-hidden mix-blend-multiply">
-        <div className="flex w-max animate-marquee whitespace-nowrap gap-8 pr-8 items-center">
+        <div className="flex w-max animate-marquee [animation-duration:72s] whitespace-nowrap gap-8 pr-8 items-center">
           {/* First copy */}
           {sponsors.map((sponsor) => (
             <SponsorItem key={`a-${sponsor.name}`} sponsor={sponsor} />

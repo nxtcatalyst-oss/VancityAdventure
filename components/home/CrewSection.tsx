@@ -27,7 +27,6 @@ const crew: CrewMember[] = [
     role: 'Chief Morale Officer. Professional Pug.',
     bio: "Tosha does not care about trail ratings or weather forecasts. She just wants to be wherever you are going.",
     image: '/images/crew/tosha.jpg',
-    accentFont: true,
   },
 ]
 
@@ -97,11 +96,7 @@ function CrewCard({ member }: { member: CrewMember }) {
         <p className="font-body text-sm text-brand-orange uppercase tracking-widest">
           {member.role}
         </p>
-        <p
-          className={`text-brand-cream/70 leading-relaxed ${
-            member.accentFont ? 'font-accent text-lg' : 'font-body text-sm'
-          }`}
-        >
+        <p className="font-body text-sm text-brand-cream/70 leading-relaxed">
           {member.bio}
         </p>
       </div>

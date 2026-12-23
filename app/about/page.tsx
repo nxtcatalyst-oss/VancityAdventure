@@ -137,8 +137,8 @@ export default function AboutPage() {
             </div>
 
             <div className="bg-brand-charcoal border border-dashed border-brand-orange/30 rounded-2xl p-10">
-              <h2 className="font-accent text-4xl text-brand-cream mb-6">Hi, I&apos;m Tosha.</h2>
-              <div className="font-accent text-lg text-brand-cream/80 leading-relaxed mb-8">{crewBios.Tosha}</div>
+              <h2 className="font-display text-heading text-brand-cream uppercase mb-6">Hi, I&apos;m Tosha.</h2>
+              <div className="space-y-4 font-body text-base text-brand-cream/75 leading-relaxed mb-8">{crewBios.Tosha}</div>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a
                   href="https://www.youtube.com/@VancityAdventure"
