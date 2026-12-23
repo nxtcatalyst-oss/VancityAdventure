@@ -1,4 +1,4 @@
-import { additionalPartners } from '@/lib/gearPartners'
+import { additionalPartners, partnerLogo } from '@/lib/gearPartners'
 import type { Metadata } from 'next'
 import SafeImage from '@/components/ui/SafeImage'
 import { ExternalLink, Mail } from 'lucide-react'
@@ -62,19 +62,19 @@ const featured = [
 ]
 
 const sponsors = [
-  { name: 'ICECO', category: 'Portable refrigeration', image: '/images/sponsors/iceco.jpg' },
-  { name: 'Pacbrake', category: 'Towing & hauling', image: '/images/sponsors/pacbrake.jpg' },
-  { name: 'Black Rhino', category: 'Off-road wheels', image: '/images/sponsors/black-rhino.jpg' },
-  { name: 'Crocodile Cloth', category: 'Camp cleanup', image: '/images/sponsors/crocodile-cloth.jpg' },
-  { name: 'Adrenaline Bumpers', category: 'Steel bumpers', image: '/images/sponsors/adrenaline-bumpers.jpg' },
-  { name: 'RAM', category: 'Our adventure truck', image: '/images/sponsors/ram.jpg' },
-  { name: 'Auxbeam', category: 'Lighting', image: '/images/sponsors/auxbeam.png' },
-  { name: 'Adams Off Road', category: 'Recovery', image: '/images/sponsors/adams-off-road.png' },
-  { name: 'Trio Flatmount', category: 'Mounting', image: '/images/sponsors/trio-flatmount.png' },
-  { name: 'Victron Energy', category: 'Power', image: '/images/sponsors/victron-energy.png' },
-  { name: 'ARB', category: 'Adventure Gear', image: '/images/sponsors/arb.png' },
-  { name: 'K&N Filters', category: 'Performance', image: '/images/sponsors/kn-filters.png' },
-  ...additionalPartners.map(partner => ({ ...partner, image: '' })),
+  { name: 'ICECO', category: 'Portable refrigeration' },
+  { name: 'Pacbrake', category: 'Towing & hauling' },
+  { name: 'Black Rhino', category: 'Off-road wheels' },
+  { name: 'Crocodile Cloth', category: 'Camp cleanup' },
+  { name: 'Adrenaline Bumpers', category: 'Steel bumpers' },
+  { name: 'RAM', category: 'Our adventure truck' },
+  { name: 'Auxbeam', category: 'Lighting' },
+  { name: 'Adams Off Road', category: 'Recovery' },
+  { name: 'Trio Flatmount', category: 'Mounting' },
+  { name: 'Victron Energy', category: 'Power' },
+  { name: 'ARB', category: 'Adventure Gear' },
+  { name: 'K&N Filters', category: 'Performance' },
+  ...additionalPartners,
 ]
 
 export default function SponsorsPage() {
@@ -133,24 +133,18 @@ export default function SponsorsPage() {
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
             {sponsors.map((sponsor, i) => (
               <FadeUp key={sponsor.name} delay={(i % 6) * 0.06}>
-                <div className="group flex flex-col items-center gap-3 bg-brand-dark rounded-xl p-6 hover:border-brand-orange border border-brand-ash transition-all duration-300">
-                  <div className="relative w-full h-12 rounded bg-white">
-                    {sponsor.image ? (
-                      <SafeImage
-                        src={sponsor.image}
-                        alt={sponsor.name}
-                        fill
-                        className="object-contain grayscale group-hover:grayscale-0 transition-all duration-300"
-                        sizes="160px"
-                      />
-                    ) : (
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <span className="font-display text-xl text-brand-dark text-center">{sponsor.name}</span>
-                      </div>
-                    )}
+                <div className="flex flex-col items-center gap-3 bg-brand-dark rounded-xl p-4 hover:border-brand-orange border border-brand-ash transition-all duration-300">
+                  <div className="relative w-full h-20">
+                    <SafeImage
+                      src={partnerLogo(sponsor.name, true)}
+                      alt=""
+                      fill
+                      className="object-contain"
+                      sizes="(max-width: 639px) 40vw, 180px"
+                    />
                   </div>
                   <div className="text-center">
-                    {sponsor.image && <p className="font-body text-xs text-brand-cream/70 font-medium">{sponsor.name}</p>}
+                    <p className="font-body text-xs text-brand-cream/90 font-medium">{sponsor.name}</p>
                     <p className="font-body text-[10px] uppercase tracking-widest text-brand-smoke mt-0.5">{sponsor.category}</p>
                   </div>
                 </div>

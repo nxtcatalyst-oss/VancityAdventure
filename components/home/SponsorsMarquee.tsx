@@ -1,6 +1,6 @@
 'use client'
 
-import { gearPartners } from '@/lib/gearPartners'
+import { gearPartners, partnerLogo } from '@/lib/gearPartners'
 import Link from 'next/link'
 import Image from 'next/image'
 import FadeUp from '@/components/ui/FadeUp'
@@ -8,22 +8,10 @@ import SectionLabel from '@/components/ui/SectionLabel'
 import type { SponsorLogo } from '@/types'
 
 const sponsors: SponsorLogo[] = [
-  { name: 'Black Rhino', image: '/images/sponsors/black-rhino.png' },
-  { name: 'Adrenaline Bumpers', image: '/images/sponsors/adrenaline-bumpers.png' },
-  { name: 'Auxbeam', image: '/images/sponsors/auxbeam.png' },
-  { name: 'WeBoost', image: '/images/sponsors/weboost.png' },
-  { name: 'RAM', image: '/images/sponsors/ram.png' },
-  { name: 'Adams Off Road', image: '/images/sponsors/adams-off-road.png' },
-  { name: 'Renogy', image: '/images/sponsors/renogy.png' },
-  { name: 'Pacbrake', image: '/images/sponsors/pacbrake.png' },
-  { name: 'Trio Flatmount', image: '/images/sponsors/trio-flatmount.png' },
-  { name: 'Falken Tires', image: '/images/sponsors/falken-tires.png' },
-  { name: 'Galaxy Auto', image: '/images/sponsors/galaxy-auto.png' },
-  { name: 'Victron Energy', image: '/images/sponsors/victron-energy.png' },
-  { name: 'ARB', image: '/images/sponsors/arb.png' },
-  { name: "K&N Filters", image: '/images/sponsors/kn-filters.png' },
-  ...gearPartners.map(name => ({ name, image: '' })),
-]
+  'Black Rhino', 'Adrenaline Bumpers', 'Auxbeam', 'WeBoost', 'RAM',
+  'Adams Off Road', 'Renogy', 'Pacbrake', 'Trio Flatmount', 'Falken Tires',
+  'Galaxy Auto', 'Victron Energy', 'ARB', 'K&N Filters', ...gearPartners,
+].map(name => ({ name, image: partnerLogo(name) }))
 
 export default function SponsorsMarquee() {
   return (
@@ -41,8 +29,7 @@ export default function SponsorsMarquee() {
       </div>
 
       {/* Infinite marquee — two identical rows side by side, CSS animation */}
-      {/* Blend the white canvas of the original PNGs into the cream section. */}
-      <div className="overflow-hidden mix-blend-multiply">
+      <div className="overflow-hidden">
         <div className="flex w-max animate-marquee [animation-duration:72s] whitespace-nowrap gap-8 pr-8 items-center">
           {/* First copy */}
           {sponsors.map((sponsor) => (
@@ -65,13 +52,13 @@ export default function SponsorsMarquee() {
 
 function SponsorItem({ sponsor }: { sponsor: SponsorLogo }) {
   const content = (
-    <div className="relative w-36 h-28 sm:w-44 sm:h-36 flex-shrink-0 group">
+    <div className="relative w-36 h-20 sm:w-44 sm:h-24 flex-shrink-0 group">
       {sponsor.image && (
         <Image
           src={sponsor.image}
           alt={sponsor.name}
           fill
-          className="object-cover grayscale group-hover:grayscale-0 transition-all duration-300"
+          className="object-contain grayscale group-hover:grayscale-0 transition-all duration-300"
           sizes="(min-width: 640px) 176px, 144px"
           onError={(e) => {
             const parent = (e.target as HTMLImageElement).parentElement
