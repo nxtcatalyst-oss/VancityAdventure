@@ -134,7 +134,7 @@ export default function OurBuildPage() {
                   draggable={false}
                   alt="2007 RAM 1500 fully built in 2025"
                   fill
-                  className="object-cover"
+                  className="object-cover object-[center_81%]"
                   sizes="100vw"
                   onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
                 />

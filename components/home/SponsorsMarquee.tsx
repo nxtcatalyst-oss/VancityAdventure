@@ -9,7 +9,7 @@ import type { SponsorLogo } from '@/types'
 const sponsors: SponsorLogo[] = [
   { name: 'Black Rhino', image: '/images/sponsors/black-rhino.png' },
   { name: 'Adrenaline Bumpers', image: '/images/sponsors/adrenaline-bumpers.png' },
-  { name: 'Auxbeam', image: '' },
+  { name: 'Auxbeam', image: '/images/sponsors/auxbeam.png' },
   { name: 'WeBoost', image: '/images/sponsors/weboost.png' },
   { name: 'RAM', image: '/images/sponsors/ram.png' },
   { name: 'Adams Off Road', image: '/images/sponsors/adams-off-road.png' },
@@ -25,7 +25,7 @@ const sponsors: SponsorLogo[] = [
 
 export default function SponsorsMarquee() {
   return (
-    <section className="py-16 bg-brand-cream">
+    <section className="py-16 bg-brand-cream isolate">
       <div className="max-w-7xl mx-auto px-6 mb-10">
         <FadeUp className="text-center">
           <SectionLabel className="text-brand-smoke">Proud Partners</SectionLabel>
@@ -39,8 +39,9 @@ export default function SponsorsMarquee() {
       </div>
 
       {/* Infinite marquee — two identical rows side by side, CSS animation */}
-      <div className="overflow-hidden">
-        <div className="flex animate-marquee whitespace-nowrap gap-16 items-center">
+      {/* Blend the white canvas of the original PNGs into the cream section. */}
+      <div className="overflow-hidden mix-blend-multiply">
+        <div className="flex w-max animate-marquee whitespace-nowrap gap-8 pr-8 items-center">
           {/* First copy */}
           {sponsors.map((sponsor) => (
             <SponsorItem key={`a-${sponsor.name}`} sponsor={sponsor} />
@@ -62,14 +63,14 @@ export default function SponsorsMarquee() {
 
 function SponsorItem({ sponsor }: { sponsor: SponsorLogo }) {
   const content = (
-    <div className="relative w-28 h-12 flex-shrink-0 group">
+    <div className="relative w-36 h-28 sm:w-44 sm:h-36 flex-shrink-0 group">
       {sponsor.image && (
         <Image
           src={sponsor.image}
           alt={sponsor.name}
           fill
-          className="object-contain grayscale group-hover:grayscale-0 transition-all duration-300"
-          sizes="112px"
+          className="object-cover grayscale group-hover:grayscale-0 transition-all duration-300"
+          sizes="(min-width: 640px) 176px, 144px"
           onError={(e) => {
             const parent = (e.target as HTMLImageElement).parentElement
             if (parent) {
@@ -81,7 +82,7 @@ function SponsorItem({ sponsor }: { sponsor: SponsorLogo }) {
         />
       )}
       <div className={`sponsor-fallback absolute inset-0 items-center justify-center ${sponsor.image ? 'hidden' : 'flex'}`}>
-        <span className="font-display text-sm text-brand-dark tracking-wider text-center leading-tight">
+        <span className="font-display text-2xl text-brand-dark tracking-wider text-center leading-tight">
           {sponsor.name}
         </span>
       </div>

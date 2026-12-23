@@ -90,7 +90,7 @@ export default function AboutPage() {
                   <span className="font-display text-[120px] text-brand-ash/30">C</span>
                 </div>
                 <SafeImage
-                  src="/images/crew/cayden-portrait.jpg"
+                  src="/images/crew/cayden-campsite.jpg"
                   alt="Cayden — adventurer, filmmaker, black belt"
                   fill
                   className="object-cover object-top"
