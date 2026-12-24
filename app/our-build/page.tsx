@@ -38,24 +38,15 @@ export default function OurBuildPage() {
 
       {/* Truck hero image */}
       <FadeUp>
-        <div className="relative w-full aspect-[21/9] bg-brand-charcoal overflow-hidden">
-          <Image
-            src="/images/truck/side-profile.jpg"
-            alt="Vancity Adventure 2007 RAM 1500 full build side profile"
-            fill
-            className="object-cover"
-            sizes="100vw"
-            priority
-            onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-brand-dark/30 to-brand-dark/60 flex items-end justify-center pb-8 -z-0" />
-          {/* Placeholder */}
-          <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-brand-charcoal to-brand-dark -z-[1]">
-            <p className="font-display text-3xl text-brand-smoke/30 uppercase tracking-widest">
-              Add truck side-profile photo
-            </p>
-          </div>
-        </div>
+        <Image
+          src="/images/truck/ram-lakeside.png"
+          alt="VanCity Adventure’s 2007 RAM 1500 with its tailgate open beside a mountain lake at sunset"
+          width={1672}
+          height={941}
+          className="w-full h-auto"
+          sizes="100vw"
+          priority
+        />
       </FadeUp>
 
       {/* Before / After slider */}
